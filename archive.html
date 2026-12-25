@@ -147,6 +147,14 @@ body:has(#viewer[open]){overflow:hidden}
   <span class="photo-frame"><img class="counterclockwise" src="images/photographs/QOC-P013.jpg" width="1568" height="2016" alt="Men in suits carry a dark coffin through a crowd of onlookers."></span>
   <span class="photo-info"><strong>QOC-P013</strong><span class="caption">Caption forthcoming</span></span>
 </button>
+<button type="button" class="card photo" id="QOC-P014" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P014.jpg" width="2048" height="1332" alt="Yellow 55-cent Trinidad and Tobago stamp design for Labour Day 1985, with portraits labelled C. P. Alexander and Q. O’Connor." loading="lazy"></span>
+  <span class="photo-info"><strong>QOC-P014</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P015" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P015.webp" width="4041" height="3637" alt="Three 55-cent Labour Day 1985 stamps in pink, yellow and green below an enlargement of the yellow Alexander and O’Connor stamp." loading="lazy"></span>
+  <span class="photo-info"><strong>QOC-P015</strong><span class="caption">Caption forthcoming</span></span>
+</button>
 <button class="card" data-type="newspaper" data-title="Newspaper clippings"><div class="card-visual">Newspaper scans coming soon</div><div class="card-body"><small>Press · Placeholder</small><h3>Newspaper clippings</h3><p>Contemporary reporting and archival articles.</p></div></button><button class="card" data-type="document" data-title="Historical documents"><div class="card-visual">Documents coming soon</div><div class="card-body"><small>Documents · Placeholder</small><h3>Historical documents</h3><p>Letters, records, and other primary sources.</p></div></button></div></div></section></main><footer><div class="container">© <span id="year"></span> Quintin O'Connor · Biographical archive</div></footer><dialog id="preview"><button class="close" aria-label="Close dialog">✕</button><span class="eyebrow">Archive preview</span><h3 id="preview-title"></h3><p>Collection materials will be added here. Visitors will be able to view enlarged images, captions, dates, and source information.</p></dialog>
 <dialog id="viewer" aria-labelledby="photo-id" aria-describedby="photo-caption">
   <div class="viewer-bar">
@@ -228,6 +236,7 @@ function showPhoto(index) {
     viewer.querySelector('.viewer-close').focus();
   }
   viewerFlip.hidden = !sheet;
+  if (!sheet) display.loading = 'eager';
   viewerImage.replaceChildren(display);
   viewer.querySelector('#photo-id').textContent = item.querySelector('strong').textContent;
   viewer.querySelector('#photo-caption').textContent = item.querySelector('.caption').textContent;

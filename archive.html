@@ -13,14 +13,129 @@ header{position:relative}section{scroll-margin-top:20px}.section{padding:clamp(4
 @media (min-width:801px) and (max-width:950px){header nav.container{padding-inline:12px}header .navlinks{gap:6px}header .navlinks a{font-size:10px;letter-spacing:.015em}}
 @media (min-width:951px) and (max-width:1100px){header .navlinks{gap:10px}header .navlinks a{letter-spacing:.04em}}
 @media (max-width:800px){header .navlinks.open{max-height:calc(100svh - 52px);overflow-y:auto}}
-</style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="all" aria-pressed="true">All materials</button><button data-filter="photograph" aria-pressed="false">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button></div><div class="cards"><button class="card" data-type="photograph" data-title="Photographic collection"><div class="card-visual">Photographs coming soon</div><div class="card-body"><small>Photographs · Placeholder</small><h3>Photographic collection</h3><p>Portraits, places, and moments from Quintin's life.</p></div></button><button class="card" data-type="newspaper" data-title="Newspaper clippings"><div class="card-visual">Newspaper scans coming soon</div><div class="card-body"><small>Press · Placeholder</small><h3>Newspaper clippings</h3><p>Contemporary reporting and archival articles.</p></div></button><button class="card" data-type="document" data-title="Historical documents"><div class="card-visual">Documents coming soon</div><div class="card-body"><small>Documents · Placeholder</small><h3>Historical documents</h3><p>Letters, records, and other primary sources.</p></div></button></div><p style="color:#706669;font-size:13px">This is a design prototype. No historical facts or images have been invented.</p></div></section></main><footer><div class="container">© <span id="year"></span> Quintin O'Connor · Biographical archive</div></footer><dialog id="preview"><button class="close" aria-label="Close dialog">✕</button><span class="eyebrow">Archive preview</span><h3 id="preview-title"></h3><p>Collection materials will be added here. Visitors will be able to view enlarged images, captions, dates, and source information.</p></dialog>
+
+/* Keep the entire print, including its edges, in view. */
+.filters button,.photo,#viewer button{font:inherit}
+.filters button{font-size:14px}
+.photo{min-width:0;display:flex;flex-direction:column;scroll-margin-top:24px;cursor:zoom-in}
+.photo:hover,.photo:target{border-color:#a64c4d;box-shadow:0 0 0 1px #a64c4d}
+.photo-frame,.viewer-image{display:block;position:relative;container-type:size}
+.photo-frame{width:calc(100% - 32px);height:clamp(246px,25vw,370px);margin:16px;background:#f2eeea}
+.photo-frame img,.viewer-image img{display:block;width:100%;height:100%;object-fit:contain}
+img.clockwise,img.counterclockwise{position:absolute;top:50%;left:50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
+img.counterclockwise{transform:translate(-50%,-50%) rotate(-90deg)}
+.photo-info{width:100%;padding:14px 16px 16px;border-top:1px solid #e8dfda;display:flex;gap:6px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.photo-info strong,#photo-id{font-size:12px;color:#943c40;letter-spacing:.12em}
+.caption,#photo-caption{color:#635d5c;font-size:14px}
+body:has(#viewer[open]){overflow:hidden}
+#viewer{color:var(--ink);padding:0;max-width:1350px;max-height:none;width:94vw;height:94vh;height:94dvh}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#viewer::backdrop{background:#151315e8}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px}
+#viewer button{background:none;border:1px solid #c4b1ae;color:inherit;cursor:pointer;padding:8px 14px;font-size:14px;min-height:42px}
+#viewer button:hover{background:#eee8e4}
+.viewer-image{background:#211e20;margin:0;overflow:hidden}
+.viewer-count{font-variant-numeric:tabular-nums;color:#61595a;font-size:14px}
+@media(max-width:550px){
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:24px 0}.filters button{font-size:13px;padding:10px}
+  .photo-frame{height:clamp(255px,84vw,420px);margin:12px;width:calc(100% - 24px)}
+  .photo-info{padding:12px}.caption{font-size:13px}
+  #viewer{width:100vw;height:100vh;height:100dvh}
+  .viewer-bar{padding:10px 12px;gap:6px}#viewer button{padding:8px 10px}
+}
+</style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="all" aria-pressed="true">All materials</button><button data-filter="photograph" aria-pressed="false">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button></div><div class="cards">
+<button type="button" class="card photo" id="QOC-P001" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/Daphne%20receiving%20Chaconia%20Medal.jpg" width="1600" height="1968" alt="A man in glasses adjusts a chain around a smiling woman’s neck."></span>
+  <span class="photo-info"><strong>QOC-P001</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P002" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P002.webp" width="736" height="544" alt="Marchers carry flags and placards across a lawn."></span>
+  <span class="photo-info"><strong>QOC-P002</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P003" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P003.webp" width="474" height="683" alt="A seated man in a white suit holds printed material and has a pipe in his mouth. Another man stands behind him."></span>
+  <span class="photo-info"><strong>QOC-P003</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P004" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P004.jpg" width="1489" height="2048" alt="A man wearing a hat and suit poses behind three children beside a potted palm."></span>
+  <span class="photo-info"><strong>QOC-P004</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P005" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P005.webp" width="656" height="816" alt="Studio portrait of a man wearing a light shirt and a spotted bow tie."></span>
+  <span class="photo-info"><strong>QOC-P005</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P006" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P006.webp" width="656" height="992" alt="Handwritten dedication addressed to Daphne, signed “Quintin” and ending “With love forever”."></span>
+  <span class="photo-info"><strong>QOC-P006</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P007" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img class="clockwise" src="images/Quintin%206.jpg" width="1584" height="2016" alt="A large audience in formal dress sits in closely spaced rows of chairs."></span>
+  <span class="photo-info"><strong>QOC-P007</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P008" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img class="clockwise" src="images/photographs/QOC-P008.webp" width="896" height="1296" alt="Typed label for the opening of the Legislative Council of Trinidad and Tobago on 15 November 1946. It describes the audience listening to the Governor’s address."></span>
+  <span class="photo-info"><strong>QOC-P008</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P009" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P009.webp" width="528" height="720" alt="Faded photograph of four men standing indoors, with damage across one man’s suit."></span>
+  <span class="photo-info"><strong>QOC-P009</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P010" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P010.webp" width="672" height="464" alt="Men wearing flower garlands stand together with luggage and coats."></span>
+  <span class="photo-info"><strong>QOC-P010</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P011" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P011.webp" width="960" height="717" alt="Blue Quintin O’Connor Street sign beside a field, with utility poles and trees behind it."></span>
+  <span class="photo-info"><strong>QOC-P011</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P012" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img src="images/photographs/QOC-P012.webp" width="508" height="720" alt="Sepia portrait of a man with a pipe seated in front of a corrugated metal fence."></span>
+  <span class="photo-info"><strong>QOC-P012</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button type="button" class="card photo" id="QOC-P013" data-type="photograph" aria-haspopup="dialog">
+  <span class="photo-frame"><img class="counterclockwise" src="images/photographs/QOC-P013.jpg" width="1568" height="2016" alt="Men in suits carry a dark coffin through a crowd of onlookers."></span>
+  <span class="photo-info"><strong>QOC-P013</strong><span class="caption">Caption forthcoming</span></span>
+</button>
+<button class="card" data-type="newspaper" data-title="Newspaper clippings"><div class="card-visual">Newspaper scans coming soon</div><div class="card-body"><small>Press · Placeholder</small><h3>Newspaper clippings</h3><p>Contemporary reporting and archival articles.</p></div></button><button class="card" data-type="document" data-title="Historical documents"><div class="card-visual">Documents coming soon</div><div class="card-body"><small>Documents · Placeholder</small><h3>Historical documents</h3><p>Letters, records, and other primary sources.</p></div></button></div></div></section></main><footer><div class="container">© <span id="year"></span> Quintin O'Connor · Biographical archive</div></footer><dialog id="preview"><button class="close" aria-label="Close dialog">✕</button><span class="eyebrow">Archive preview</span><h3 id="preview-title"></h3><p>Collection materials will be added here. Visitors will be able to view enlarged images, captions, dates, and source information.</p></dialog>
+<dialog id="viewer" aria-labelledby="photo-id" aria-describedby="photo-caption">
+  <div class="viewer-bar">
+    <div aria-live="polite" aria-atomic="true"><strong id="photo-id"></strong><div id="photo-caption"></div></div>
+    <button type="button" class="viewer-close" autofocus>Close ×</button>
+  </div>
+  <div class="viewer-image"></div>
+  <div class="viewer-bar">
+    <button type="button" class="previous" aria-label="Previous image">← Previous</button>
+    <span class="viewer-count"></span>
+    <button type="button" class="next" aria-label="Next image">Next →</button>
+  </div>
+</dialog>
 <script>
 const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
 document.querySelectorAll('abbr[title]').forEach(el=>{el.setAttribute('role','button');el.setAttribute('aria-label',el.textContent+': '+el.title);const show=()=>{document.getElementById('acronym-tip')?.remove();const t=document.createElement('div');t.id='acronym-tip';t.setAttribute('role','status');t.textContent=el.title;document.body.append(t);const r=el.getBoundingClientRect();t.style.left=Math.max(8,Math.min(r.left,innerWidth-t.offsetWidth-8))+'px';t.style.top=(r.bottom+t.offsetHeight+12<innerHeight?r.bottom+8:Math.max(8,r.top-t.offsetHeight-8))+'px'};el.addEventListener('click',show);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});document.addEventListener('click',e=>{if(!e.target.closest('abbr'))document.querySelector('#acronym-tip')?.remove()});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('#acronym-tip')?.remove()});
 const headings=document.querySelectorAll('#biography h3');const toc=document.querySelector('#bio-toc');headings.forEach((h,i)=>{h.id='chapter-'+(i+1);if(toc){const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.append(a)}});
 document.querySelectorAll('#biography .source-note').forEach((note,i)=>{note.id='notes-'+i;const numbers=[...note.textContent.matchAll(/(?:^|\s)(\d{1,2})\s/g)].map(x=>Number(x[1]));if(!numbers.length)return;const first=numbers[0],last=numbers[numbers.length-1];note.dataset.first=first;note.dataset.last=last;});
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.card').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.type!==b.dataset.filter)}));
-const dialog=document.querySelector('#preview');if(dialog){document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{document.querySelector('#preview-title').textContent=c.dataset.title;dialog.showModal()}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})}
-document.querySelectorAll('figure img').forEach(img=>{img.classList.add('museum-photo');img.tabIndex=0;const open=()=>{const d=document.createElement('dialog');d.className='photo-lightbox';const close=document.createElement('button');close.className='close';close.textContent='Close ×';close.onclick=()=>d.close();const copy=img.cloneNode();copy.removeAttribute('tabindex');const caption=document.createElement('p');caption.textContent=img.closest('figure')?.querySelector('figcaption')?.textContent||img.alt;d.append(close,copy,caption);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()};img.addEventListener('click',open);img.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
+const dialog=document.querySelector('#preview');if(dialog){document.querySelectorAll('.card[data-title]').forEach(c=>c.addEventListener('click',()=>{document.querySelector('#preview-title').textContent=c.dataset.title;dialog.showModal()}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})}
+const photos = Array.from(document.querySelectorAll('.photo'));
+const viewer = document.getElementById('viewer');
+let photoIndex = 0;
+function showPhoto(index) {
+  photoIndex = (index + photos.length) % photos.length;
+  const item = photos[photoIndex];
+  viewer.querySelector('.viewer-image').replaceChildren(item.querySelector('img').cloneNode());
+  viewer.querySelector('#photo-id').textContent = item.id;
+  viewer.querySelector('#photo-caption').textContent = item.querySelector('.caption').textContent;
+  viewer.querySelector('.viewer-count').textContent = (photoIndex + 1) + ' of ' + photos.length;
+  if (!viewer.open) viewer.showModal();
+}
+photos.forEach((item, index) => item.addEventListener('click', () => showPhoto(index)));
+viewer.querySelector('.previous').addEventListener('click', () => showPhoto(photoIndex - 1));
+viewer.querySelector('.next').addEventListener('click', () => showPhoto(photoIndex + 1));
+viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+  if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+});
 document.querySelector('#year').textContent=new Date().getFullYear();
 </script></body></html>

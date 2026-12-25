@@ -43,6 +43,37 @@ body:has(#viewer[open]){overflow:hidden}
   #viewer{width:100vw;height:100vh;height:100dvh}
   .viewer-bar{padding:10px 12px;gap:6px}#viewer button{padding:8px 10px}
 }
+
+/* Both scans belong to a single print. Rotate their holder so the
+   original orientation of each image is independent of the turn. */
+.paired{cursor:auto}
+.paired:has(:target){box-shadow:0 0 0 1px #a64c4d;border-color:#a64c4d}
+.paired .photo-frame{border:0;padding:0;cursor:zoom-in}
+.sheet,.face{display:block;position:absolute;inset:0}
+.sheet{transform-style:preserve-3d;transform:perspective(1600px) rotateY(0)}
+.sheet.turned{transform:perspective(1600px) rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;scroll-margin-top:40px}
+.face.reverse{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:no-preference){
+  .sheet.animate{transition:transform .48s cubic-bezier(.42,0,.25,1)}
+}
+.paired .photo-info{align-items:center;text-align:left;padding-block:8px}
+.paired .caption{display:block}
+.viewer-tools,.flip:not([hidden]){display:flex;align-items:center;gap:8px}
+.paired .flip,#viewer .flip{font:600 14px 'DM Sans',sans-serif;white-space:nowrap;border:1px solid #bda6a2;color:#823438;background:transparent;cursor:pointer;padding:8px 12px;min-height:44px}
+.paired .flip:hover,#viewer .flip:hover{background:#f1e6e1;border-color:#9e534e}
+@media(max-width:400px),(min-width:551px) and (max-width:675px),(min-width:801px) and (max-width:980px){
+  .paired .photo-info{padding:9px 10px;gap:4px}
+  .paired .photo-info strong,#photo-id{letter-spacing:.04em}
+  .paired .flip,#viewer .flip{gap:4px;padding:8px;font-size:13px}
+  .viewer-tools{gap:5px}
+}
+@media(max-width:365px){
+  .viewer-tools svg{display:none}
+  #viewer .viewer-bar:first-child{padding-inline:8px}
+  #viewer .viewer-close{padding-inline:7px}
+  #photo-caption,.paired .caption{font-size:12px}
+}
 </style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="all" aria-pressed="true">All materials</button><button data-filter="photograph" aria-pressed="false">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button></div><div class="cards">
 <button type="button" class="card photo" id="QOC-P001" data-type="photograph" aria-haspopup="dialog">
   <span class="photo-frame"><img src="images/Daphne%20receiving%20Chaconia%20Medal.jpg" width="1600" height="1968" alt="A man in glasses adjusts a chain around a smiling woman’s neck."></span>
@@ -60,22 +91,42 @@ body:has(#viewer[open]){overflow:hidden}
   <span class="photo-frame"><img src="images/photographs/QOC-P004.jpg" width="1489" height="2048" alt="A man wearing a hat and suit poses behind three children beside a potted palm."></span>
   <span class="photo-info"><strong>QOC-P004</strong><span class="caption">Caption forthcoming</span></span>
 </button>
-<button type="button" class="card photo" id="QOC-P005" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img src="images/photographs/QOC-P005.webp" width="656" height="816" alt="Studio portrait of a man wearing a light shirt and a spotted bow tie."></span>
-  <span class="photo-info"><strong>QOC-P005</strong><span class="caption">Caption forthcoming</span></span>
-</button>
-<button type="button" class="card photo" id="QOC-P006" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img src="images/photographs/QOC-P006.webp" width="656" height="992" alt="Handwritten dedication addressed to Daphne, signed “Quintin” and ending “With love forever”."></span>
-  <span class="photo-info"><strong>QOC-P006</strong><span class="caption">Caption forthcoming</span></span>
-</button>
-<button type="button" class="card photo" id="QOC-P007" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img class="clockwise" src="images/Quintin%206.jpg" width="1584" height="2016" alt="A large audience in formal dress sits in closely spaced rows of chairs."></span>
-  <span class="photo-info"><strong>QOC-P007</strong><span class="caption">Caption forthcoming</span></span>
-</button>
-<button type="button" class="card photo" id="QOC-P008" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img class="clockwise" src="images/photographs/QOC-P008.webp" width="896" height="1296" alt="Typed label for the opening of the Legislative Council of Trinidad and Tobago on 15 November 1946. It describes the audience listening to the Governor’s address."></span>
-  <span class="photo-info"><strong>QOC-P008</strong><span class="caption">Caption forthcoming</span></span>
-</button>
+<div class="card photo paired" data-type="photograph">
+  <button class="photo-frame" type="button" aria-haspopup="dialog" aria-describedby="info-QOC-P005">
+    <span class="sheet">
+      <span class="face" id="QOC-P005" data-side="Front"><img src="images/photographs/QOC-P005.webp" width="656" height="816" alt="Studio portrait of a man wearing a light shirt and a spotted bow tie."></span>
+      <span class="face reverse" id="QOC-P006" data-side="Back" aria-hidden="true"><img src="images/photographs/QOC-P006.webp" width="656" height="992" alt="Handwritten dedication addressed to Daphne, signed “Quintin” and ending “With love forever”."></span>
+    </span>
+  </button>
+  <div class="photo-info">
+    <div id="info-QOC-P005" aria-live="polite" aria-atomic="true">
+      <strong>QOC-P005 · Front</strong>
+      <span class="caption">Caption forthcoming</span>
+    </div>
+    <button type="button" class="flip">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11a5 5 0 0 1 5 5M9 3 5 7l4 4M19 17H8a5 5 0 0 1-5-5m12 1 4 4-4 4"/></svg>
+      Flip over
+    </button>
+  </div>
+</div>
+<div class="card photo paired" data-type="photograph">
+  <button class="photo-frame" type="button" aria-haspopup="dialog" aria-describedby="info-QOC-P007">
+    <span class="sheet">
+      <span class="face" id="QOC-P007" data-side="Front"><img class="clockwise" src="images/Quintin%206.jpg" width="1584" height="2016" alt="A large audience in formal dress sits in closely spaced rows of chairs."></span>
+      <span class="face reverse" id="QOC-P008" data-side="Back" aria-hidden="true"><img class="clockwise" src="images/photographs/QOC-P008.webp" width="896" height="1296" alt="Typed label for the opening of the Legislative Council of Trinidad and Tobago on 15 November 1946. It describes the audience listening to the Governor’s address."></span>
+    </span>
+  </button>
+  <div class="photo-info">
+    <div id="info-QOC-P007" aria-live="polite" aria-atomic="true">
+      <strong>QOC-P007 · Front</strong>
+      <span class="caption">Caption forthcoming</span>
+    </div>
+    <button type="button" class="flip">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11a5 5 0 0 1 5 5M9 3 5 7l4 4M19 17H8a5 5 0 0 1-5-5m12 1 4 4-4 4"/></svg>
+      Flip over
+    </button>
+  </div>
+</div>
 <button type="button" class="card photo" id="QOC-P009" data-type="photograph" aria-haspopup="dialog">
   <span class="photo-frame"><img src="images/photographs/QOC-P009.webp" width="528" height="720" alt="Faded photograph of four men standing indoors, with damage across one man’s suit."></span>
   <span class="photo-info"><strong>QOC-P009</strong><span class="caption">Caption forthcoming</span></span>
@@ -100,7 +151,13 @@ body:has(#viewer[open]){overflow:hidden}
 <dialog id="viewer" aria-labelledby="photo-id" aria-describedby="photo-caption">
   <div class="viewer-bar">
     <div aria-live="polite" aria-atomic="true"><strong id="photo-id"></strong><div id="photo-caption"></div></div>
-    <button type="button" class="viewer-close" autofocus>Close ×</button>
+    <div class="viewer-tools">
+      <button type="button" class="flip" hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11a5 5 0 0 1 5 5M9 3 5 7l4 4M19 17H8a5 5 0 0 1-5-5m12 1 4 4-4 4"/></svg>
+      Flip over
+    </button>
+      <button type="button" class="viewer-close" autofocus>Close ×</button>
+    </div>
   </div>
   <div class="viewer-image"></div>
   <div class="viewer-bar">
@@ -118,17 +175,89 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 const dialog=document.querySelector('#preview');if(dialog){document.querySelectorAll('.card[data-title]').forEach(c=>c.addEventListener('click',()=>{document.querySelector('#preview-title').textContent=c.dataset.title;dialog.showModal()}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})}
 const photos = Array.from(document.querySelectorAll('.photo'));
 const viewer = document.getElementById('viewer');
+const viewerImage = viewer.querySelector('.viewer-image');
+const viewerFlip = viewer.querySelector('.flip');
 let photoIndex = 0;
+
+function currentFace(card) {
+  return card.querySelector('.face:not([aria-hidden])') || card;
+}
+
+function showSide(sheet, back, animate) {
+  sheet.classList.toggle('animate', animate);
+  sheet.classList.toggle('turned', back);
+  for (const face of sheet.children) {
+    if (face.classList.contains('reverse') === back) face.removeAttribute('aria-hidden');
+    else face.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function setSide(card, back, animate = false) {
+  showSide(card.querySelector('.sheet'), back, animate);
+  const face = currentFace(card);
+  const label = face.id + ' · ' + face.dataset.side;
+  const action = 'Flip over to see the ' + (back ? 'front' : 'back') + ' of ' + card.querySelector('.face').id;
+  card.querySelector('strong').textContent = label;
+  card.querySelector('.flip').setAttribute('aria-label', action);
+  if (viewer.open && card === photos[photoIndex]) {
+    showSide(viewerImage.querySelector('.sheet'), back, animate);
+    viewer.querySelector('#photo-id').textContent = label;
+    viewerFlip.setAttribute('aria-label', action);
+  }
+}
+
+function flipPhoto(card) {
+  const back = !currentFace(card).classList.contains('reverse');
+  setSide(card, back, true);
+  // Keep a link from the register on the chosen side without adding history entries.
+  if (card.contains(document.getElementById(location.hash.slice(1)))) {
+    history.replaceState(history.state, '', '#' + currentFace(card).id);
+  }
+}
+
 function showPhoto(index) {
   photoIndex = (index + photos.length) % photos.length;
   const item = photos[photoIndex];
-  viewer.querySelector('.viewer-image').replaceChildren(item.querySelector('img').cloneNode());
-  viewer.querySelector('#photo-id').textContent = item.id;
+  const sheet = item.querySelector('.sheet');
+  const display = (sheet || item.querySelector('img')).cloneNode(true);
+  if (sheet) {
+    display.classList.remove('animate');
+    display.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    viewerFlip.setAttribute('aria-label', item.querySelector('.flip').getAttribute('aria-label'));
+  } else if (document.activeElement === viewerFlip) {
+    viewer.querySelector('.viewer-close').focus();
+  }
+  viewerFlip.hidden = !sheet;
+  viewerImage.replaceChildren(display);
+  viewer.querySelector('#photo-id').textContent = item.querySelector('strong').textContent;
   viewer.querySelector('#photo-caption').textContent = item.querySelector('.caption').textContent;
   viewer.querySelector('.viewer-count').textContent = (photoIndex + 1) + ' of ' + photos.length;
   if (!viewer.open) viewer.showModal();
 }
-photos.forEach((item, index) => item.addEventListener('click', () => showPhoto(index)));
+
+photos.forEach((item, index) => {
+  const flip = item.querySelector('.flip');
+  if (flip) {
+    setSide(item, false);
+    flip.addEventListener('click', () => flipPhoto(item));
+  }
+  const open = item.querySelector('button.photo-frame') || item;
+  open.addEventListener('click', () => showPhoto(index));
+});
+viewerFlip.addEventListener('click', () => flipPhoto(photos[photoIndex]));
+
+// Both original scan IDs remain valid links, even when the gallery is filtered.
+function followPhotoLink() {
+  const target = document.getElementById(location.hash.slice(1));
+  const card = target?.closest('.photo');
+  if (!card) return;
+  if (card.hidden) document.querySelector('[data-filter="photograph"]').click();
+  if (target.matches('.face')) setSide(card, target.classList.contains('reverse'));
+  if (viewer.open) showPhoto(photos.indexOf(card));
+  else card.scrollIntoView({ block: 'nearest' });
+}
+window.addEventListener('hashchange', followPhotoLink);
+followPhotoLink();
 viewer.querySelector('.previous').addEventListener('click', () => showPhoto(photoIndex - 1));
 viewer.querySelector('.next').addEventListener('click', () => showPhoto(photoIndex + 1));
 viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());

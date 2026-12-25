@@ -74,6 +74,34 @@ body:has(#viewer[open]){overflow:hidden}
   #viewer .viewer-close{padding-inline:7px}
   #photo-caption,.paired .caption{font-size:12px}
 }
+
+/* Keep the two targets aligned to the scan, excluding the margins added by object-fit. */
+.stamp-print{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh * 4041 / 3637));aspect-ratio:4041/3637}
+.stamp-print .stamp-target,#viewer button.stamp-target,#viewer button.stamp-target:hover{
+  position:absolute;inset:0;width:100%;height:100%;border:0;min-height:0;padding:0;
+  background:none;pointer-events:none;outline:none
+}
+.stamp-target span{position:absolute;pointer-events:auto;cursor:zoom-in}
+.stamp-design{left:3.5%;top:3.5%;width:94%;height:66.8%}
+.stamp-centre{left:37%;top:76.6%;width:26.7%;height:20%}
+.stamp-centre svg{position:absolute;right:0;top:0;transform:translate(42%,-42%);padding:4px;color:white;background:#823438;border-radius:50%;box-shadow:0 0 0 1px #fff}
+.stamp-target span:hover,.stamp-target:focus-visible span{outline:2px solid white;box-shadow:0 0 0 4px #823438}
+.stamp-card .photo-info{padding-block:8px;align-items:center}
+.stamp-card .caption{display:block}
+.open-display,#viewer .stamp-toggle{
+  font:600 14px 'DM Sans',sans-serif;border:1px solid #bda6a2;color:#823438;
+  background:transparent;cursor:pointer;min-height:44px;padding:8px 12px
+}
+.open-display:hover,#viewer .stamp-toggle:hover{background:#f1e6e1;border-color:#9e534e}
+@media(max-width:400px),(min-width:551px) and (max-width:675px),(min-width:801px) and (max-width:980px){
+  .stamp-card .photo-info{padding:9px 10px;gap:4px}
+  .open-display,#viewer .stamp-toggle{padding:8px;font-size:13px}
+  .stamp-card .caption{font-size:12px}
+}
+@media(max-width:365px){
+  #viewer:has(.stamp-toggle:not([hidden])) .viewer-bar:first-child{flex-wrap:wrap}
+  #viewer .stamp-toggle{padding:6px;font-size:12px}
+}
 </style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="all" aria-pressed="true">All materials</button><button data-filter="photograph" aria-pressed="false">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button></div><div class="cards">
 <button type="button" class="card photo" id="QOC-P001" data-type="photograph" aria-haspopup="dialog">
   <span class="photo-frame"><img src="images/Daphne%20receiving%20Chaconia%20Medal.jpg" width="1600" height="1968" alt="A man in glasses adjusts a chain around a smiling woman’s neck."></span>
@@ -147,14 +175,26 @@ body:has(#viewer[open]){overflow:hidden}
   <span class="photo-frame"><img class="counterclockwise" src="images/photographs/QOC-P013.jpg" width="1568" height="2016" alt="Men in suits carry a dark coffin through a crowd of onlookers."></span>
   <span class="photo-info"><strong>QOC-P013</strong><span class="caption">Caption forthcoming</span></span>
 </button>
-<button type="button" class="card photo" id="QOC-P014" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img src="images/photographs/QOC-P014.jpg" width="2048" height="1332" alt="Yellow 55-cent Trinidad and Tobago stamp design for Labour Day 1985, with portraits labelled C. P. Alexander and Q. O’Connor." loading="lazy"></span>
-  <span class="photo-info"><strong>QOC-P014</strong><span class="caption">Caption forthcoming</span></span>
-</button>
-<button type="button" class="card photo" id="QOC-P015" data-type="photograph" aria-haspopup="dialog">
-  <span class="photo-frame"><img src="images/photographs/QOC-P015.webp" width="4041" height="3637" alt="Three 55-cent Labour Day 1985 stamps in pink, yellow and green below an enlargement of the yellow Alexander and O’Connor stamp." loading="lazy"></span>
-  <span class="photo-info"><strong>QOC-P015</strong><span class="caption">Caption forthcoming</span></span>
-</button>
+<div class="card photo stamp-card" id="QOC-P015" data-type="photograph">
+  <div class="photo-frame">
+    <div class="stamp-print">
+      <img src="images/photographs/QOC-P015.webp" width="4041" height="3637" alt="Three 55-cent Labour Day 1985 stamps in pink, yellow and green below an enlargement of the yellow Alexander and O’Connor stamp." loading="lazy">
+      <button type="button" class="stamp-target" aria-label="View Quintin’s stamp up close" title="View Quintin’s stamp up close" aria-haspopup="dialog">
+        <span class="stamp-design"></span>
+        <span class="stamp-centre">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6M10 7v6"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class="photo-info">
+    <div><strong>QOC-P015</strong><span class="caption">Caption forthcoming</span></div>
+    <button class="open-display" type="button" aria-haspopup="dialog">Full display</button>
+  </div>
+  <template id="QOC-P014"><img src="images/photographs/QOC-P014.jpg" width="2048" height="1332" alt="Yellow 55-cent Trinidad and Tobago stamp design for Labour Day 1985, with portraits labelled C. P. Alexander and Q. O’Connor."></template>
+</div>
 <button class="card" data-type="newspaper" data-title="Newspaper clippings"><div class="card-visual">Newspaper scans coming soon</div><div class="card-body"><small>Press · Placeholder</small><h3>Newspaper clippings</h3><p>Contemporary reporting and archival articles.</p></div></button><button class="card" data-type="document" data-title="Historical documents"><div class="card-visual">Documents coming soon</div><div class="card-body"><small>Documents · Placeholder</small><h3>Historical documents</h3><p>Letters, records, and other primary sources.</p></div></button></div></div></section></main><footer><div class="container">© <span id="year"></span> Quintin O'Connor · Biographical archive</div></footer><dialog id="preview"><button class="close" aria-label="Close dialog">✕</button><span class="eyebrow">Archive preview</span><h3 id="preview-title"></h3><p>Collection materials will be added here. Visitors will be able to view enlarged images, captions, dates, and source information.</p></dialog>
 <dialog id="viewer" aria-labelledby="photo-id" aria-describedby="photo-caption">
   <div class="viewer-bar">
@@ -164,6 +204,7 @@ body:has(#viewer[open]){overflow:hidden}
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h11a5 5 0 0 1 5 5M9 3 5 7l4 4M19 17H8a5 5 0 0 1-5-5m12 1 4 4-4 4"/></svg>
       Flip over
     </button>
+      <button type="button" class="stamp-toggle" hidden>View stamp</button>
       <button type="button" class="viewer-close" autofocus>Close ×</button>
     </div>
   </div>
@@ -185,7 +226,10 @@ const photos = Array.from(document.querySelectorAll('.photo'));
 const viewer = document.getElementById('viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
 const viewerFlip = viewer.querySelector('.flip');
+const stampToggle = viewer.querySelector('.stamp-toggle');
+const stampDetail = document.getElementById('QOC-P014');
 let photoIndex = 0;
+let showingDetail = false;
 
 function currentFace(card) {
   return card.querySelector('.face:not([aria-hidden])') || card;
@@ -223,25 +267,47 @@ function flipPhoto(card) {
   }
 }
 
-function showPhoto(index) {
+function showPhoto(index, detail = false) {
   photoIndex = (index + photos.length) % photos.length;
   const item = photos[photoIndex];
   const sheet = item.querySelector('.sheet');
-  const display = (sheet || item.querySelector('img')).cloneNode(true);
+  const mount = item.querySelector('.stamp-print');
+  showingDetail = Boolean(mount && detail);
+  const source = showingDetail ? stampDetail.content.querySelector('img') : sheet || mount || item.querySelector('img');
+  const display = source.cloneNode(true);
+  const hadTargetFocus = viewerImage.contains(document.activeElement);
   if (sheet) {
     display.classList.remove('animate');
     display.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     viewerFlip.setAttribute('aria-label', item.querySelector('.flip').getAttribute('aria-label'));
-  } else if (document.activeElement === viewerFlip) {
+  }
+  if (mount && !showingDetail) display.querySelector('.stamp-target').removeAttribute('aria-haspopup');
+  if ((!sheet && document.activeElement === viewerFlip) ||
+      (!mount && (document.activeElement === stampToggle || hadTargetFocus))) {
     viewer.querySelector('.viewer-close').focus();
   }
   viewerFlip.hidden = !sheet;
-  if (!sheet) display.loading = 'eager';
+  stampToggle.hidden = !mount;
+  stampToggle.textContent = showingDetail ? 'Full display' : 'View stamp';
+  if (mount && hadTargetFocus) stampToggle.focus();
+  if (!sheet) (display.querySelector('img') || display).loading = 'eager';
   viewerImage.replaceChildren(display);
-  viewer.querySelector('#photo-id').textContent = item.querySelector('strong').textContent;
+  viewer.querySelector('#photo-id').textContent = showingDetail ? stampDetail.id : item.querySelector('strong').textContent;
   viewer.querySelector('#photo-caption').textContent = item.querySelector('.caption').textContent;
   viewer.querySelector('.viewer-count').textContent = (photoIndex + 1) + ' of ' + photos.length;
   if (!viewer.open) viewer.showModal();
+  if (mount && (location.hash === '#QOC-P015' || location.hash === '#QOC-P014')) {
+    history.replaceState(history.state, '', '#' + (showingDetail ? stampDetail.id : item.id));
+  }
+}
+
+stampToggle.addEventListener('click', () => showPhoto(photoIndex, !showingDetail));
+viewerImage.addEventListener('click', event => {
+  if (event.target.closest('.stamp-target')) showPhoto(photoIndex, true);
+});
+function closeViewer() {
+  if (location.hash === '#QOC-P014') history.replaceState(history.state, '', '#QOC-P015');
+  viewer.close();
 }
 
 photos.forEach((item, index) => {
@@ -251,7 +317,7 @@ photos.forEach((item, index) => {
     flip.addEventListener('click', () => flipPhoto(item));
   }
   const open = item.querySelector('button.photo-frame') || item;
-  open.addEventListener('click', () => showPhoto(index));
+  open.addEventListener('click', event => showPhoto(index, event.target.closest('.stamp-target') !== null));
 });
 viewerFlip.addEventListener('click', () => flipPhoto(photos[photoIndex]));
 
@@ -262,15 +328,16 @@ function followPhotoLink() {
   if (!card) return;
   if (card.hidden) document.querySelector('[data-filter="photograph"]').click();
   if (target.matches('.face')) setSide(card, target.classList.contains('reverse'));
-  if (viewer.open) showPhoto(photos.indexOf(card));
-  else card.scrollIntoView({ block: 'nearest' });
+  if (!viewer.open) card.scrollIntoView({ block: 'nearest' });
+  if (viewer.open || target === stampDetail) showPhoto(photos.indexOf(card), target === stampDetail);
 }
 window.addEventListener('hashchange', followPhotoLink);
 followPhotoLink();
 viewer.querySelector('.previous').addEventListener('click', () => showPhoto(photoIndex - 1));
 viewer.querySelector('.next').addEventListener('click', () => showPhoto(photoIndex + 1));
-viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
+viewer.addEventListener('cancel', event => { event.preventDefault(); closeViewer(); });
+viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
   if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);

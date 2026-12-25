@@ -36,10 +36,13 @@ body:has(#viewer[open]){overflow:hidden}
 #viewer button:hover{background:#eee8e4}
 .viewer-image{background:#211e20;margin:0;overflow:hidden}
 .viewer-count{font-variant-numeric:tabular-nums;color:#61595a;font-size:14px}
+.viewer-bar[hidden]{display:none}
+@media(max-width:620px){
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:24px 0}
+  .filters button{font-size:14px;padding:9px 4px;min-height:44px}
+}
+@media(max-width:285px){.filters{grid-template-columns:1fr}}
 @media(max-width:550px){
-  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:24px 0}
-  .filters button{font-size:clamp(12px,3.35vw,13px);padding:10px 2px;min-height:44px}
-  @media(max-width:319px){.filters{grid-template-columns:1fr}}
   .photo-frame{height:clamp(255px,84vw,420px);margin:12px;width:calc(100% - 24px)}
   .photo-info{padding:12px}.caption{font-size:13px}
   #viewer{width:100vw;height:100vh;height:100dvh}
@@ -104,7 +107,7 @@ body:has(#viewer[open]){overflow:hidden}
   #viewer:has(.stamp-toggle:not([hidden])) .viewer-bar:first-child{flex-wrap:wrap}
   #viewer .stamp-toggle{padding:6px;font-size:12px}
 }
-</style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="photograph" aria-pressed="true">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button></div><div class="cards">
+</style></head><body><header><nav class="container" aria-label="Main navigation"><button class="menu" aria-expanded="false" aria-controls="navlinks">Menu ☰</button><div class="navlinks" id="navlinks"><a href="index.html">Home</a><a href="biography.html">Biography</a><a href="timeline.html">Timeline</a><a href="in-his-own-words.html">In his own words</a><a href="voices.html">In the words of others</a><a href="archive.html">Archive</a><a href="bibliography.html">Bibliography</a><a href="about.html">About the project</a></div></nav></header><main><section class="section archive" id="archive"><div class="container"><span class="eyebrow">Archive</span><h2>The archive</h2><p class="lead">Explore the images and documents that illuminate the biography.</p><div class="filters" role="group" aria-label="Filter archive"><button data-filter="photograph" aria-pressed="true">Photographs</button><button data-filter="newspaper" aria-pressed="false">Newspapers</button><button data-filter="document" aria-pressed="false">Documents</button><button data-filter="memorabilia" aria-pressed="false">Memorabilia</button></div><div class="cards">
 <button type="button" class="card photo" id="QOC-P001" data-type="photograph" aria-haspopup="dialog">
   <span class="photo-frame"><img src="images/Daphne%20receiving%20Chaconia%20Medal.jpg" width="1600" height="1968" alt="A man in glasses adjusts a chain around a smiling woman’s neck."></span>
   <span class="photo-info"><strong>QOC-P001</strong><span class="caption">Caption forthcoming</span></span>
@@ -177,7 +180,7 @@ body:has(#viewer[open]){overflow:hidden}
   <span class="photo-frame"><img class="counterclockwise" src="images/photographs/QOC-P013.jpg" width="1568" height="2016" alt="Men in suits carry a dark coffin through a crowd of onlookers."></span>
   <span class="photo-info"><strong>QOC-P013</strong><span class="caption">Caption forthcoming</span></span>
 </button>
-<div class="card photo stamp-card" id="QOC-P015" data-type="photograph">
+<div class="card photo stamp-card" id="QOC-P015" data-type="memorabilia" hidden>
   <div class="photo-frame">
     <div class="stamp-print">
       <img src="images/photographs/QOC-P015.webp" width="4041" height="3637" alt="Three 55-cent Labour Day 1985 stamps in pink, yellow and green below an enlargement of the yellow Alexander and O’Connor stamp." loading="lazy">
@@ -211,7 +214,7 @@ body:has(#viewer[open]){overflow:hidden}
     </div>
   </div>
   <div class="viewer-image"></div>
-  <div class="viewer-bar">
+  <div class="viewer-bar viewer-navigation">
     <button type="button" class="previous" aria-label="Previous image">← Previous</button>
     <span class="viewer-count"></span>
     <button type="button" class="next" aria-label="Next image">Next →</button>
@@ -223,14 +226,23 @@ document.querySelectorAll('abbr[title]').forEach(el=>{el.setAttribute('role','bu
 const headings=document.querySelectorAll('#biography h3');const toc=document.querySelector('#bio-toc');headings.forEach((h,i)=>{h.id='chapter-'+(i+1);if(toc){const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;toc.append(a)}});
 document.querySelectorAll('#biography .source-note').forEach((note,i)=>{note.id='notes-'+i;const numbers=[...note.textContent.matchAll(/(?:^|\s)(\d{1,2})\s/g)].map(x=>Number(x[1]));if(!numbers.length)return;const first=numbers[0],last=numbers[numbers.length-1];note.dataset.first=first;note.dataset.last=last;});
 const filters = document.querySelectorAll('[data-filter]');
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+const galleryItems = Array.from(document.querySelectorAll('.photo'));
+let viewerItems = galleryItems.filter(item => !item.hidden);
+
+function selectCategory(type) {
+  filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter.dataset.filter === type)));
   document.querySelectorAll('.card').forEach(card => {
-    card.hidden = card.dataset.type !== button.dataset.filter;
+    card.hidden = card.dataset.type !== type;
   });
+  viewerItems = galleryItems.filter(item => !item.hidden);
+}
+
+filters.forEach(button => button.addEventListener('click', () => {
+  selectCategory(button.dataset.filter);
+  const linkedItem = document.getElementById(location.hash.slice(1))?.closest('.photo');
+  if (linkedItem?.hidden) history.replaceState(history.state, '', location.pathname + location.search);
 }));
 const dialog=document.querySelector('#preview');if(dialog){document.querySelectorAll('.card[data-title]').forEach(c=>c.addEventListener('click',()=>{document.querySelector('#preview-title').textContent=c.dataset.title;dialog.showModal()}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})}
-const photos = Array.from(document.querySelectorAll('.photo'));
 const viewer = document.getElementById('viewer');
 const viewerImage = viewer.querySelector('.viewer-image');
 const viewerFlip = viewer.querySelector('.flip');
@@ -259,7 +271,7 @@ function setSide(card, back, animate = false) {
   const action = 'Flip over to see the ' + (back ? 'front' : 'back') + ' of ' + card.querySelector('.face').id;
   card.querySelector('strong').textContent = label;
   card.querySelector('.flip').setAttribute('aria-label', action);
-  if (viewer.open && card === photos[photoIndex]) {
+  if (viewer.open && card === viewerItems[photoIndex]) {
     showSide(viewerImage.querySelector('.sheet'), back, animate);
     viewer.querySelector('#photo-id').textContent = label;
     viewerFlip.setAttribute('aria-label', action);
@@ -276,8 +288,8 @@ function flipPhoto(card) {
 }
 
 function showPhoto(index, detail = false) {
-  photoIndex = (index + photos.length) % photos.length;
-  const item = photos[photoIndex];
+  photoIndex = (index + viewerItems.length) % viewerItems.length;
+  const item = viewerItems[photoIndex];
   const sheet = item.querySelector('.sheet');
   const mount = item.querySelector('.stamp-print');
   showingDetail = Boolean(mount && detail);
@@ -302,7 +314,8 @@ function showPhoto(index, detail = false) {
   viewerImage.replaceChildren(display);
   viewer.querySelector('#photo-id').textContent = showingDetail ? stampDetail.id : item.querySelector('strong').textContent;
   viewer.querySelector('#photo-caption').textContent = item.querySelector('.caption').textContent;
-  viewer.querySelector('.viewer-count').textContent = (photoIndex + 1) + ' of ' + photos.length;
+  viewer.querySelector('.viewer-navigation').hidden = viewerItems.length < 2;
+  viewer.querySelector('.viewer-count').textContent = (photoIndex + 1) + ' of ' + viewerItems.length;
   if (!viewer.open) viewer.showModal();
   if (mount && (location.hash === '#QOC-P015' || location.hash === '#QOC-P014')) {
     history.replaceState(history.state, '', '#' + (showingDetail ? stampDetail.id : item.id));
@@ -318,26 +331,26 @@ function closeViewer() {
   viewer.close();
 }
 
-photos.forEach((item, index) => {
+galleryItems.forEach(item => {
   const flip = item.querySelector('.flip');
   if (flip) {
     setSide(item, false);
     flip.addEventListener('click', () => flipPhoto(item));
   }
   const open = item.querySelector('button.photo-frame') || item;
-  open.addEventListener('click', event => showPhoto(index, event.target.closest('.stamp-target') !== null));
+  open.addEventListener('click', event => showPhoto(viewerItems.indexOf(item), event.target.closest('.stamp-target') !== null));
 });
-viewerFlip.addEventListener('click', () => flipPhoto(photos[photoIndex]));
+viewerFlip.addEventListener('click', () => flipPhoto(viewerItems[photoIndex]));
 
 // Both original scan IDs remain valid links, even when the gallery is filtered.
 function followPhotoLink() {
   const target = document.getElementById(location.hash.slice(1));
   const card = target?.closest('.photo');
   if (!card) return;
-  if (card.hidden) document.querySelector('[data-filter="photograph"]').click();
+  if (card.hidden) selectCategory(card.dataset.type);
   if (target.matches('.face')) setSide(card, target.classList.contains('reverse'));
   if (!viewer.open) card.scrollIntoView({ block: 'nearest' });
-  if (viewer.open || target === stampDetail) showPhoto(photos.indexOf(card), target === stampDetail);
+  if (viewer.open || target === stampDetail) showPhoto(viewerItems.indexOf(card), target === stampDetail);
 }
 window.addEventListener('hashchange', followPhotoLink);
 followPhotoLink();
@@ -347,6 +360,7 @@ viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
 viewer.addEventListener('cancel', event => { event.preventDefault(); closeViewer(); });
 viewer.addEventListener('click', event => { if (event.target === viewer) closeViewer(); });
 viewer.addEventListener('keydown', event => {
+  if (viewerItems.length < 2) return;
   if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
   if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
 });
